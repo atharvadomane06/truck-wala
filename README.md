@@ -42,3 +42,5 @@ The layout has been tuned to more closely match the supplied reference: title sc
 - Hindi quotes use Tiro Devanagari Hindi.
 - Playlist artwork rotates while music is playing and pauses when playback is paused.
 - Horn button has been reduced slightly in size.
+=======
+# truck-wala
