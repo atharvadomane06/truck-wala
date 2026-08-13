@@ -1,0 +1,55 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700;800;900&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+*{box-sizing:border-box}
+html,body,#root{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Arial,Helvetica,sans-serif;background:#071a31;color:#fff}
+button{font:inherit}
+.screen{position:relative;width:100vw;height:100vh;min-height:560px;overflow:hidden;
+background:#102d43 url('/truck-background.png') center center / cover no-repeat}
+.scene{position:absolute;inset:0;overflow:hidden;background:transparent}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,25,43,.06) 0%,rgba(5,23,39,0) 48%,rgba(35,8,5,.10) 100%);pointer-events:none}
+.sky-glow,.road-glow,.truck-silhouette{display:none}
+.topbar{position:absolute;z-index:5;top:24px;left:30px;right:30px;display:flex;align-items:center;justify-content:center}
+.live-time{position:absolute;left:0;font-weight:700;font-size:16px;letter-spacing:.1px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.online{display:flex;align-items:center;gap:7px;font-size:16px;color:rgba(255,255,255,.86);text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.online strong{color:#fff;font-weight:700}.dot{width:13px;height:13px;border-radius:50%;background:#4df28a;box-shadow:0 0 14px #4df28a}
+.hero{position:absolute;z-index:3;top:17.5%;left:0;right:0;text-align:center}
+.hero h1{margin:0;font-family:'Noto Serif Devanagari',serif;font-size:clamp(58px,8.4vw,124px);font-weight:900;letter-spacing:-4px;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.16),0 9px 25px rgba(0,0,0,.38)}
+.horn{position:absolute;z-index:7;left:30px;top:57%;display:flex;align-items:center;gap:10px;padding:8px 13px 8px 8px;border:1px solid rgba(255,255,255,.18);
+border-radius:28px;background:rgba(76,137,190,.32);color:#fff;backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.18);cursor:pointer}
+.horn:hover{background:rgba(103,157,203,.42);transform:translateY(-1px)}
+.horn-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:rgba(255,255,255,.13)}
+.horn b,.horn small{display:block;text-align:left}.horn b{font-size:11px}.horn small{font-size:10px;opacity:.9;margin-top:2px}
+.horn-pulse .horn{animation:pulse .5s ease}
+@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 35px rgba(255,255,255,.35)}}
+.bottom-zone{position:absolute;z-index:6;left:50%;bottom:7.2%;transform:translateX(-50%);width:min(640px,calc(100% - 48px));display:flex;flex-direction:column;align-items:center}
+.quote{margin-bottom:14px;font-family:'Tiro Devanagari Hindi',serif;font-size:clamp(14px,1.55vw,20px);font-weight:700;letter-spacing:.1px;text-align:center;text-shadow:0 3px 9px rgba(0,0,0,.9);animation:quoteIn .7s ease}
+@keyframes quoteIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.player{width:100%;min-height:88px;padding:10px 14px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.22);border-radius:48px;
+background:linear-gradient(90deg,rgba(62,42,44,.76),rgba(128,67,57,.64));backdrop-filter:blur(20px);box-shadow:0 16px 40px rgba(0,0,0,.34)}
+.cover{width:62px;height:62px;flex:0 0 62px;border-radius:50%;padding:4px;background:rgba(255,255,255,.85)}
+.cover-art{width:100%;height:100%;display:grid;place-items:center;border-radius:50%;font-size:28px;background:radial-gradient(circle at 35% 30%,#fff0c8,#bd4d30 50%,#17283d)}
+.track-info{min-width:0;flex:1}.song{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.artist{font-size:12px;opacity:.8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:3px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:11px;overflow:hidden}.progress span{display:block;width:2%;height:100%;background:#fff;border-radius:3px}.time-row{display:flex;justify-content:space-between;font-size:9px;opacity:.75;margin-top:3px}
+.controls{display:flex;align-items:center;gap:7px}.controls button{border:0;background:transparent;color:#fff;width:29px;height:29px;padding:0;display:grid;place-items:center;border-radius:50%;cursor:pointer}.controls button:hover{background:rgba(255,255,255,.14)}.controls .play{width:49px;height:49px;background:#fff;color:#111;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+@media(max-width:700px){.topbar{top:18px;left:18px;right:18px}.live-time,.online{font-size:13px}.hero{top:22%}.hero h1{font-size:62px}.horn{left:18px;top:auto;bottom:28%;transform:scale(.9);transform-origin:left center}.truck-silhouette{left:4%;width:90%;bottom:25%;}.bottom-zone{bottom:4%;width:calc(100% - 24px)}.player{min-height:82px;padding:9px 10px}.cover{width:52px;height:52px;flex-basis:52px}.controls{gap:1px}.controls button:not(.play){display:none}.controls .play{width:43px;height:43px}.quote{font-size:14px}}
+
+.youtube-engine{position:absolute;width:200px;height:200px;right:-220px;bottom:-220px;opacity:0;pointer-events:none;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.active-control{background:rgba(255,255,255,.18)!important}
+.progress{cursor:pointer}
+.progress span{transition:width .15s linear}
+
+.screen:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 18%,transparent 62%,rgba(0,0,0,.18) 100%);
+}
+.player{position:relative}
+.player:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.controls .play{transition:transform .18s ease,box-shadow .18s ease}
+.controls .play:hover{transform:scale(1.04);box-shadow:0 7px 18px rgba(0,0,0,.3)}
+.horn{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+
+.cover{overflow:visible}
+.cover img,.cover-art{animation:albumSpin 9s linear infinite;animation-play-state:paused}
+.player.playing .cover img,.player.playing .cover-art{animation-play-state:running}
+@keyframes albumSpin{to{transform:rotate(360deg)}}

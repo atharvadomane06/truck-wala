@@ -1,0 +1,9 @@
+Five user-provided horn tracks are included:
+horn1.m4a
+horn2.m4a
+horn3.m4a
+horn4.m4a
+horn5.m4a
+
+The Horn button cycles through them in order:
+1 → 2 → 3 → 4 → 5 → 1 → ...
